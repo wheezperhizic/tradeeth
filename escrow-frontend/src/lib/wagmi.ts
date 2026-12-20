@@ -1,6 +1,6 @@
 import { getDefaultConfig } from "@rainbow-me/rainbowkit";
 import { http, createStorage } from "wagmi";
-import { sepolia } from "wagmi/chains"; // <-- We use Sepolia now, not Anvil
+import { mainnet } from "wagmi/chains"; // <-- We use Sepolia now, not Anvil
 
 // Fetch the project ID from environment variables.
 const walletConnectProjectId =
@@ -17,11 +17,11 @@ export const config = getDefaultConfig({
   projectId: walletConnectProjectId,
   
   // 1. Tell Wagmi to use the Sepolia testnet
-  chains: [sepolia], 
+  chains: [mainnet], 
   
   transports: {
     // 2. Give it the Alchemy URL to talk to the Sepolia network
-    [sepolia.id]: http("https://eth-sepolia.g.alchemy.com/v2/alch_BBYWr_EyELzeHf05BFu3a"), 
+    [mainnet.id]: http("https://eth-mainnet.g.alchemy.com/v2/alch_77EKPpHUyfFlSmXmlTVyO"), 
   },
   
   storage: createStorage({

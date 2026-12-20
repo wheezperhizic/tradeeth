@@ -1,5 +1,5 @@
 // constants.ts
-export const CONTRACT_ADDRESS = "0xD28F8E5A9fFc756c9b77b6a855f44288CD7c979a"; // REPLACE THIS AFTER DEPLOYING
+export const CONTRACT_ADDRESS = "0x1b718048000aFd0E918086e68DC786B74f82D618"; // REPLACE THIS AFTER DEPLOYING
 
 // Supported Tokens
 export const TOKENS = {
@@ -9,12 +9,12 @@ export const TOKENS = {
     decimals: 18,
   },
   USDC: {
-    address: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238", // Example Sepolia USDC
+    address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", // Example Mainnet USDC
     symbol: "USDC",
     decimals: 6,
   },
   USDT: {
-    address: "0x0F3a990cdDb2f3675372250a0D849B53528E60f8", // Example Sepolia USDT
+    address: "0xdAC17F958D2ee523a2206206994597C13D831ec7", // Example Mainnet USDT
     symbol: "USDT",
     decimals: 6,
   }

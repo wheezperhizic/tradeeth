@@ -19,8 +19,10 @@ contract Escrow is ReentrancyGuard {
     }
 
     address public admin;
+    address public pendingAdmin;
     uint256 public platformFeePercent = 2; // Default 2% fee
     mapping(address => uint256) public minEscrowAmount;
+    mapping(address => bool) public supportedTokens;
     mapping(uint256 => EscrowDetail) public escrows;
     uint256 public escrowCount;
 
@@ -30,6 +32,9 @@ contract Escrow is ReentrancyGuard {
     event EscrowCompleted(uint256 indexed escrowId);
     event EscrowDisputed(uint256 indexed escrowId);
     event EscrowSettled(uint256 indexed escrowId, address winner);
+    event TokenSupportUpdated(address indexed token, bool supported);
+    event AdminTransferRequested(address indexed currentAdmin, address indexed pendingAdmin);
+    event AdminTransferConfirmed(address indexed oldAdmin, address indexed newAdmin);
     event FeeUpdated(uint256 newFee);
     event MinAmountUpdated(address token, uint256 amount);
 
@@ -41,10 +46,14 @@ contract Escrow is ReentrancyGuard {
     constructor() {
     admin = msg.sender;
     
+    supportedTokens[address(0)] = true; // Native ETH
+    supportedTokens[0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48] = true; // Mainnet USDC
+    supportedTokens[0xdAC17F958D2ee523a2206206994597C13D831ec7] = true; // Mainnet USDT
+
     // Default minimum amounts
-    minEscrowAmount[address(0)] = 0.01 ether; // 0.01 ETH
-    minEscrowAmount[0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238] = 10 * 10**6; // 10 USDC
-    minEscrowAmount[0xaA8E23Fb1079EA71e0a56F48a2aA51851D8433D0] = 10 * 10**6; // 10 USDT
+    minEscrowAmount[address(0)] = 0.02 ether; // or higher, e.g., 0.02 ether
+    minEscrowAmount[0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48] = 50 * 10**6; // 50 USDC
+    minEscrowAmount[0xdAC17F958D2ee523a2206206994597C13D831ec7] = 50 * 10**6; // 50 USDT
     }
 
     function setFee(uint256 _newFee) external onlyAdmin {
@@ -58,8 +67,30 @@ contract Escrow is ReentrancyGuard {
     emit MinAmountUpdated(_token, _amount);
     }
 
+    function setTokenSupported(address _token, bool _supported) external onlyAdmin {
+    supportedTokens[_token] = _supported;
+    emit TokenSupportUpdated(_token, _supported);
+    }
+
+    function requestAdminTransfer(address _newAdmin) external onlyAdmin {
+    require(_newAdmin != address(0), "New admin cannot be zero address");
+    require(_newAdmin != admin, "Already admin");
+    pendingAdmin = _newAdmin;
+    emit AdminTransferRequested(admin, _newAdmin);
+    }
+
+    function acceptAdminTransfer() external {
+    require(msg.sender == pendingAdmin, "Only pending admin can accept");
+    address oldAdmin = admin;
+    admin = pendingAdmin;
+    pendingAdmin = address(0);
+    emit AdminTransferConfirmed(oldAdmin, admin);
+    }
+
     // UPDATED: Now accepts ERC20 tokens OR Native Coins
     function createEscrow(address payable _seller, address _tokenAddress, uint256 _amount) external payable nonReentrant returns (uint256) {
+
+        require(supportedTokens[_tokenAddress], "Unsupported token");
         if (_tokenAddress == address(0)) {
             // Native Coin (ETH/MATIC)
             require(msg.value == _amount && _amount >= minEscrowAmount[address(0)], "Amount below minimum");

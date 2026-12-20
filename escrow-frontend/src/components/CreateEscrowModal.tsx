@@ -64,12 +64,12 @@ export default function CreateEscrowModal({ isOpen, onClose, onSuccess }: Create
 
     // Add this block right below the if (!seller || !amount) check
     const numAmount = Number(amount);
-    if (selectedToken === "NATIVE" && numAmount < 0.01) {
-      setStatus("Minimum escrow amount is 0.01 ETH to cover network fees.");
+    if (selectedToken === "NATIVE" && numAmount < 0.02) {
+      setStatus("Minimum escrow amount is 0.02 ETH to cover network fees.");
       return;
     }
-    if (selectedToken !== "NATIVE" && numAmount < 10) {
-      setStatus(`Minimum escrow amount is 10 ${tokenInfo.symbol} to cover network fees.`);
+    if (selectedToken !== "NATIVE" && numAmount < 50) {
+      setStatus(`Minimum escrow amount is 50 ${tokenInfo.symbol} to cover network fees.`);
       return;
     }
 
@@ -155,7 +155,7 @@ export default function CreateEscrowModal({ isOpen, onClose, onSuccess }: Create
                 className="w-full p-2 border border-slate-300 rounded focus:outline-none focus:border-blue-500"
               />
               <p className="text-xs text-slate-500 mt-1 text-left">
-                Minimum: {selectedToken === "NATIVE" ? "0.01 ETH" : `10 ${tokenInfo.symbol}`}
+                Minimum: {selectedToken === "NATIVE" ? "0.02 ETH" : `50 ${tokenInfo.symbol}`}
               </p>
             </div>
 
