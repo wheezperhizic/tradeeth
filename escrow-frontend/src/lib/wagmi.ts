@@ -15,7 +15,9 @@ if (!process.env.NEXT_PUBLIC_WC_PROJECT_ID) {
 export const config = getDefaultConfig({
   appName: "PayMe",
   projectId: walletConnectProjectId,
-  
+  appDescription: "Ethereum Escrow Service",
+  appUrl: "https://payme.im",
+  appIcon: "https://payme.im/payme.png", // use your actual hosted icon URL
   // 1. Tell Wagmi to use the Sepolia testnet
   chains: [mainnet], 
   
