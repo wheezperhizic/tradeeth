@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "im.payme.app",
+      "sha256_cert_fingerprints": [
+        "8eac4677be9025ab40e5694c39663c942eaf65e0fd2945138d0efad725915a5b"
+      ]
+    }
+  }
+]
